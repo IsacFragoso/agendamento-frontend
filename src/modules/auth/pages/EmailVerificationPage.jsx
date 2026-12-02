@@ -104,11 +104,11 @@ export default function EmailVerificationPage() {
 
         {message && !isPendingRegistration ? (
           <p className="email-verification-card__footer">
-            <Link to={ROUTE_PATHS.login}>Ir para entrar</Link>
+            <Link to={ROUTE_PATHS.login} state={{ from: location.state?.from }}>Ir para entrar</Link>
           </p>
         ) : (
           <p className="email-verification-card__footer">
-            <Link to={ROUTE_PATHS.login}>Voltar para entrar</Link>
+            <Link to={ROUTE_PATHS.login} state={{ from: location.state?.from }}>Voltar para entrar</Link>
           </p>
         )}
       </section>

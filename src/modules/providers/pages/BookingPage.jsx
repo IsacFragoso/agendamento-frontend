@@ -25,6 +25,7 @@ export default function BookingPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated, token, user } = useAuth();
+  const returnToBooking = `${location.pathname}${location.search}`;
   const isOwnProfile = isAuthenticated && String(user?.id) === String(providerId);
   const [provider, setProvider] = useState(null);
   const [schedule, setSchedule] = useState([]);
@@ -42,6 +43,7 @@ export default function BookingPage() {
   const [booked, setBooked] = useState(null);
 
   useEffect(() => {
+    if (!isAuthenticated) return undefined;
     let isCurrent = true;
 
     Promise.all([getPublicProvider(providerId), listProviderSchedule(providerId)])
@@ -60,7 +62,7 @@ export default function BookingPage() {
     return () => {
       isCurrent = false;
     };
-  }, [providerId]);
+  }, [isAuthenticated, providerId]);
 
   const service = provider?.servicos?.find((item) => String(item.id_servico) === String(serviceId));
   const scheduledDays = useMemo(() => new Set(schedule.map((item) => Number(item.dia_semana))), [schedule]);
@@ -92,7 +94,7 @@ export default function BookingPage() {
   const activeTime = timeOptions.includes(selectedTime) ? selectedTime : '';
 
   useEffect(() => {
-    if (!activeDate || !service) return undefined;
+    if (!isAuthenticated || !activeDate || !service) return undefined;
     let isCurrent = true;
 
     getProviderAvailability(providerId, serviceId, activeDate)
@@ -121,11 +123,11 @@ export default function BookingPage() {
     return () => {
       isCurrent = false;
     };
-  }, [activeDate, availabilityKey, providerId, refreshKey, service, serviceId]);
+  }, [activeDate, availabilityKey, isAuthenticated, providerId, refreshKey, service, serviceId]);
 
   const requestBooking = async () => {
     if (!isAuthenticated) {
-      navigate(ROUTE_PATHS.login, { state: { from: `${location.pathname}${location.search}` } });
+      navigate(ROUTE_PATHS.login, { state: { from: returnToBooking } });
       return;
     }
 
@@ -177,6 +179,31 @@ export default function BookingPage() {
       setIsSubmitting(false);
     }
   };
+
+  if (!isAuthenticated) {
+    return (
+      <section className="booking-message" aria-labelledby="booking-auth-required-title">
+        <h1 id="booking-auth-required-title">Crie uma conta para agendar</h1>
+        <p>Para solicitar um horário, crie sua conta ou entre na sua.</p>
+        <div className="booking-message__actions">
+          <Link className="button button--primary" to={ROUTE_PATHS.register} state={{ from: returnToBooking }}>
+            Criar conta
+          </Link>
+          <p>Já tem conta?{' '}
+            <Link to={ROUTE_PATHS.login} state={{
+              from: returnToBooking,
+              message: 'Entre na sua conta para continuar com o agendamento.',
+            }}>
+              Entrar
+            </Link>
+          </p>
+          <Link className="booking-history-link" to={getProviderProfilePath(providerId)}>
+            Voltar ao perfil do profissional
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   if (isAuthenticated && !['CLIENTE', 'PRESTADOR'].includes(String(user?.tipo_conta).toUpperCase())) {
     return (

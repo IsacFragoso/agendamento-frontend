@@ -723,6 +723,10 @@
 .booking-message { width: min(100%, 520px); margin: 80px auto; padding: 30px; border: 1px solid var(--market-border); border-radius: 9px; background: var(--color-surface); }
 .booking-message h1 { font-size: 1.4rem; }
 .booking-message p { margin: 10px 0 20px; color: var(--market-muted); }
+.booking-message__actions { display: flex; flex-direction: column; gap: 12px; }
+.booking-message__actions .button { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.booking-message__actions p { margin: 0; text-align: center; }
+.booking-message__actions .booking-history-link { margin-top: 0; }
 
 @keyframes market-card-enter {
   from { opacity: 0; transform: translateY(10px); }
