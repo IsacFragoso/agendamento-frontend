@@ -30,7 +30,9 @@ export default function LoginPage() {
   return (
     <main className={`auth-shell ${showMobileAccountScreen ? 'auth-shell--account' : 'auth-shell--welcome'}`}>
       <aside className="auth-hero">
-        <BrandLogo variant="auth" />
+        <Link className="auth-brand-link" to={ROUTE_PATHS.marketplace}>
+          <BrandLogo variant="auth" />
+        </Link>
 
         <div className="auth-hero__copy">
           <h1>Profissionais de qualidade, a um clique de distância.</h1>
@@ -104,9 +106,6 @@ export default function LoginPage() {
           </p>
           <p className="auth-card__footer">
             Esqueceu sua senha? <Link to={ROUTE_PATHS.passwordRecovery}>Recuperar senha</Link>
-          </p>
-          <p className="auth-card__footer">
-            Quer conhecer antes? <Link to={ROUTE_PATHS.marketplace}>Entrar como visitante</Link>
           </p>
         </div>
       </section>

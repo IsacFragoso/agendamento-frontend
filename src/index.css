@@ -244,6 +244,11 @@ p {
   display: none;
 }
 
+.auth-brand-link {
+  width: fit-content;
+  text-decoration: none;
+}
+
 .auth-hero {
   display: flex;
   flex-direction: column;
