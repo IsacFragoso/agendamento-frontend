@@ -38,6 +38,9 @@ export default function LoginPage() {
             Agende cortes de cabelo, manutenções, consultas e aulas particulares com especialistas locais
             certificados, de forma instantânea.
           </p>
+          <Link className="auth-visitor-entry button button--secondary" to={ROUTE_PATHS.marketplace}>
+            Entrar Como Visitante
+          </Link>
         </div>
 
         <div className="auth-stats auth-stats--hidden" aria-hidden="true">

@@ -280,6 +280,14 @@ p {
   color: rgba(255, 255, 255, 0.8);
 }
 
+.auth-visitor-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 24px;
+}
+
 .auth-stats {
   display: flex;
   gap: 48px;
@@ -1108,6 +1116,10 @@ a.service-option__image { display: block; }
 
   .auth-hero__copy {
     margin-top: 56px;
+  }
+
+  .auth-visitor-entry {
+    width: 100%;
   }
 
   .auth-form-panel {
