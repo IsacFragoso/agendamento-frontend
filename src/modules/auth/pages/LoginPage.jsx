@@ -38,9 +38,6 @@ export default function LoginPage() {
             Agende cortes de cabelo, manutenções, consultas e aulas particulares com especialistas locais
             certificados, de forma instantânea.
           </p>
-          <Link className="auth-visitor-entry button button--secondary" to={ROUTE_PATHS.marketplace}>
-            Entrar Como Visitante
-          </Link>
         </div>
 
         <div className="auth-stats auth-stats--hidden" aria-hidden="true">
@@ -107,6 +104,9 @@ export default function LoginPage() {
           </p>
           <p className="auth-card__footer">
             Esqueceu sua senha? <Link to={ROUTE_PATHS.passwordRecovery}>Recuperar senha</Link>
+          </p>
+          <p className="auth-card__footer">
+            Quer conhecer antes? <Link to={ROUTE_PATHS.marketplace}>Entrar como visitante</Link>
           </p>
         </div>
       </section>
