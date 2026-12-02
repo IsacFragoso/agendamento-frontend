@@ -20,7 +20,7 @@ import PublicLayout from '../../shared/components/layouts/PublicLayout';
 
 function RootRedirect() {
   const { isAuthenticated, user } = useAuth();
-  return <Navigate to={isAuthenticated ? getDashboardPathForAccountType(user?.tipo_conta) : ROUTE_PATHS.marketplace} replace />;
+  return <Navigate to={isAuthenticated ? getDashboardPathForAccountType(user?.tipo_conta) : ROUTE_PATHS.login} replace />;
 }
 
 function AppRedirect() {
