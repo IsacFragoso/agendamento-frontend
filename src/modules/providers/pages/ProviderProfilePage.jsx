@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Mail, Phone } from 'lucide-react';
+import { Mail, Phone, Star } from 'lucide-react';
 import { getErrorMessage } from '../../../core/http/http-error';
 import { ROUTE_PATHS, getBookingPath } from '../../../core/router/paths';
 import { useAuth } from '../../../core/store/use-auth';
 import { formatDate } from '../../../shared/utils/format';
-import { getProviderContacts, getPublicProvider, listProviderSchedule, createProviderSuggestion, listProviderSuggestions } from '../services/providers.service';
+import { getProviderContacts, getProviderReviews, getPublicProvider, listProviderSchedule, createProviderSuggestion, listProviderSuggestions } from '../services/providers.service';
 import './marketplace.css';
 
 const WEEK_DAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -21,6 +21,8 @@ export default function ProviderProfilePage() {
   const isOwnProfile = isAuthenticated && String(user?.id) === String(providerId);
   const isProvider = user?.tipo_conta === 'PRESTADOR';
   const [provider, setProvider] = useState(null);
+  const [reviews, setReviews] = useState(null);
+  const [reviewsError, setReviewsError] = useState('');
   const [schedule, setSchedule] = useState([]);
   const [contacts, setContacts] = useState(null);
   const [errorMessage, setErrorMessage] = useState('');
@@ -52,6 +54,14 @@ export default function ProviderProfilePage() {
       })
       .finally(() => {
         if (isCurrent) setIsLoading(false);
+      });
+
+    getProviderReviews(providerId)
+      .then((result) => {
+        if (isCurrent) setReviews(result);
+      })
+      .catch((error) => {
+        if (isCurrent) setReviewsError(getErrorMessage(error, 'Não foi possível carregar as avaliações.'));
       });
 
     return () => {
@@ -117,6 +127,20 @@ export default function ProviderProfilePage() {
                 )}
                 <div className="provider-hero__heading">
                   <h1>{provider.nome_completo}</h1>
+                  {reviews ? (
+                    <p className="provider-hero__rating" aria-label={reviews.total_avaliacoes
+                      ? `Média de ${Number(reviews.media_avaliacoes).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 5, com ${reviews.total_avaliacoes} avaliações`
+                      : 'Este profissional ainda não recebeu avaliações'}>
+                      {reviews.total_avaliacoes ? (
+                        <>
+                          <Star size={16} fill="currentColor" aria-hidden="true" />
+                          <strong>{Number(reviews.media_avaliacoes).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
+                          <span>{reviews.total_avaliacoes} {reviews.total_avaliacoes === 1 ? 'avaliação' : 'avaliações'}</span>
+                        </>
+                      ) : <span>Sem avaliações</span>}
+                    </p>
+                  ) : null}
+                  {reviewsError ? <p className="feedback feedback--danger" role="alert">{reviewsError}</p> : null}
                   {categoryNames.length ? (
                     <ul className="provider-hero__tags" aria-label="Especialidades">
                       {categoryNames.map((name) => <li key={name}>{name}</li>)}

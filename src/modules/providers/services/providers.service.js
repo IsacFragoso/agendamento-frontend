@@ -11,6 +11,7 @@ export const listPublicProviders = ({ latitude, longitude, radiusKm } = {}) => {
   return requestHelper(query ? `/prestadores?${query}` : '/prestadores');
 };
 export const getPublicProvider = (providerId) => requestHelper(`/prestadores/${providerId}`);
+export const getProviderReviews = (providerId) => requestHelper(`/prestadores/${providerId}/avaliacoes`);
 export const listProviderSchedule = (providerId) => requestHelper(`/prestadores/${providerId}/horario`);
 export const getProviderContacts = (providerId) => requestHelper(`/prestadores/${providerId}/contatos`);
 export const getProviderAvailability = (providerId, serviceId, date) => requestHelper(

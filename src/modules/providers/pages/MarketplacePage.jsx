@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Star } from 'lucide-react';
 import { getErrorMessage } from '../../../core/http/http-error';
 import { getBookingPath, getProviderProfilePath } from '../../../core/router/paths';
 import { listCategories } from '../../services/services/services.service';
@@ -267,6 +268,17 @@ export default function MarketplacePage() {
                         <p className="market-card__provider">
                           {provider.servicos?.length || 0} {provider.servicos?.length === 1 ? 'serviço' : 'serviços'}
                           {provider.distancia_km != null ? <small> · {Number(provider.distancia_km).toFixed(1)} km</small> : null}
+                        </p>
+                        <p className="market-card__rating" aria-label={provider.total_avaliacoes
+                          ? `Média de ${Number(provider.media_avaliacoes).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} de 5, com ${provider.total_avaliacoes} avaliações`
+                          : 'Este profissional ainda não recebeu avaliações'}>
+                          {provider.total_avaliacoes ? (
+                            <>
+                              <Star size={14} fill="currentColor" aria-hidden="true" />
+                              <strong>{Number(provider.media_avaliacoes).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}</strong>
+                              <span>({provider.total_avaliacoes})</span>
+                            </>
+                          ) : <span>Sem avaliações</span>}
                         </p>
                       </div>
                       <Link className="market-card__avatar-link" to={getProviderProfilePath(providerId)} aria-label={`Ver perfil de ${provider.nome_completo}`}>
